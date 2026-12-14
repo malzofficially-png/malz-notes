@@ -10,6 +10,7 @@ Write and search private notes stored in this browser.
 
 ## Features
 
+- Export all notes to a JSON file, including notes hidden by the current search. If local storage is full, unsaved changes remain marked until the next successful save.
 - Write a title or body to save a note automatically.
 - Search across titles and text, select a result, or download it as a text file.
 - Switch between light and dark themes. The browser remembers your choice.
@@ -41,11 +42,13 @@ Write a title or body to save a note automatically. Search across titles and tex
 | `css/` | Color themes, motion and responsive layout |
 | `js/` | Interactions and application logic |
 | `assets/` | Original SVG artwork, icon and banner |
-| `tests/` | Playwright browser checks |
+| `tests/` | Node.js unit tests and Playwright browser checks |
 | `.github/workflows/` | Tests and GitHub Pages deployment |
 | `screenshots/` | Generated during deployment by headless Chrome |
 
 ## Tests and deployment
+
+Run the unit tests with `node --test tests/*.test.cjs`. They use only Node.js.
 
 Install Node.js 22 and Google Chrome. From the project root, run
 

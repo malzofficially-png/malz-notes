@@ -33,8 +33,9 @@
  <noscript>Enable JavaScript to use this tool.</noscript>
  <div class="grid notebook">
  <aside class="card stack"><div class="between"><h2>My notes</h2><button class="primary" id="new"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14 M12 5v14"/></svg> New</button></div>
- <input id="query" type="search" placeholder="Search notes" aria-label="Search notes"><div id="list" class="stack"></div></aside>
- <section class="card stack sheet"><div class="between"><span class="eyebrow" id="status">New note</span><button id="delete" class="icon danger" aria-label="Delete note"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18 M9 6V3h6v3 M5 6l1 15h12l1-15 M10 10v7 M14 10v7"/></svg></button></div>
+ <input id="query" type="search" placeholder="Search notes" aria-label="Search notes"><div id="list" class="stack"></div>
+ <button id="backup" disabled>Export all notes (JSON)</button></aside>
+ <section class="card stack sheet"><div class="between"><span class="eyebrow" id="status" role="status">New note</span><button id="delete" class="icon danger" aria-label="Delete note"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18 M9 6V3h6v3 M5 6l1 15h12l1-15 M10 10v7 M14 10v7"/></svg></button></div>
  <input id="title" placeholder="Untitled" aria-label="Note title" maxlength="120">
  <textarea id="body" rows="11" aria-label="Note text" placeholder="Start writing…"></textarea>
  <div class="between"><small id="count">0 words</small><button id="export"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12 M7 10l5 5 5-5 M4 16v5h16v-5"/></svg> Text file</button></div></section>
