@@ -26,7 +26,10 @@ jobs:
           node --check js/app.js
           node --check js/ui.js
           npm install --no-save --ignore-scripts playwright-core@1.55.0
-          CAPTURE=1 CHROME=$(command -v google-chrome) node tests/browser.cjs
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/malz-notes-http.log 2>&1 &
+          trap 'kill $!' EXIT
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8765/ -o /dev/null
+          CAPTURE=1 DEMO=http://127.0.0.1:8765/ CHROME=$(command -v google-chrome) node tests/browser.cjs
       - name: Stage public files
         if: github.event_name != 'pull_request'
         run: |

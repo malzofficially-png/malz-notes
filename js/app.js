@@ -12,9 +12,16 @@ function openNote(n){
   $('status').textContent=active?'Saved locally':'New note';list();
 }
 function update(){
-  if(!active)active=Date.now();
-  notes=[{id:active,title:$('title').value,body:$('body').value},...notes.filter(n=>n.id!==active)];
-  $('status').textContent=save('notes',notes)?'Saved locally':'Unsaved';
+  // Another tab may have saved a different note since this tab opened.
+  const latest=read('notes',[]);
+  if(!active){
+    active=Date.now();
+    while(latest.some(n=>n.id===active))active++;
+  }
+  const next=[{id:active,title:$('title').value,body:$('body').value},...latest.filter(n=>n.id!==active)];
+  const saved=save('notes',next);
+  notes=saved?next:latest;
+  $('status').textContent=saved?'Saved locally':'Unsaved';
   list();
 }
 $('new').onclick=()=>{$('query').value='';openNote();$('title').focus();};
@@ -24,7 +31,10 @@ $('list').onclick=e=>{
   const b=e.target.closest('button');if(b)openNote(notes.find(n=>n.id===Number(b.dataset.id)));
 };
 $('delete').onclick=()=>{
-  if(confirm('Delete this note?')){notes=notes.filter(n=>n.id!==active);save('notes',notes);openNote(notes[0]);}
+  if(!active||!confirm('Delete this note?'))return;
+  const next=read('notes',[]).filter(n=>n.id!==active);
+  if(!save('notes',next)){$('status').textContent='Could not delete';return;}
+  notes=next;openNote(notes[0]);
 };
 $('export').onclick=()=>download(new Blob([$('title').value+'\n\n'+$('body').value],{type:'text/plain'}),'note.txt');
 openNote(notes[0]);

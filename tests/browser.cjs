@@ -49,7 +49,27 @@ assert.equal(await val('body'),'A small notebook');
 page.once('dialog',d=>d.accept());
 await click('delete');
 assert.equal(await val('title'),'Music');
+    const shared = await browser.newContext({viewport:{width:900,height:800},reducedMotion:'reduce'});
+    try {
+      const a = await shared.newPage();
+      const b = await shared.newPage();
+      for (const tab of [a,b]) {
+        tab.on('pageerror', e => errors.push(e.message));
+        await tab.goto(url);
+      }
+      const titles = tab => tab.locator('#list button b').allTextContents();
+      await a.locator('#title').fill('Note from tab A');
+      await b.locator('#title').fill('Note from tab B');
+      await b.reload();
+      assert.deepEqual((await titles(b)).sort(), ['Note from tab A','Note from tab B']);
+      a.once('dialog', d => d.accept());
+      await a.locator('#delete').click();
+      await b.reload();
+      assert.deepEqual(await titles(b), ['Note from tab B']);
+    } finally {
+      await shared.close();
+    }
     assert.deepEqual(errors, []);
-    console.log('Passed layout, theme, image and interaction checks');
+    console.log('Passed layout, theme, image, interaction and cross-tab storage checks');
   } finally { await browser.close(); }
 })().catch(e=>{console.error(e); process.exitCode=1;});
