@@ -37,18 +37,32 @@ const { pathToFileURL } = require('node:url');
       await page.setViewportSize({width:1320,height:880});
     }
     await fill('title','Hello');
-await fill('body','A small notebook');
-await page.reload();
-assert.equal(await val('title'),'Hello');
-await click('new');
-await fill('title','Music');
-await fill('query','small');
-assert.equal(await get('list').locator('button').count(),1);
-await get('list').locator('button').click();
-assert.equal(await val('body'),'A small notebook');
-page.once('dialog',d=>d.accept());
-await click('delete');
-assert.equal(await val('title'),'Music');
+    await fill('body','A small notebook');
+    await page.reload();
+    assert.equal(await val('title'),'Hello');
+    await click('new');
+    await fill('title','Small plans');
+    await click('new');
+    await fill('title','Music');
+    await fill('query','small');
+    const results = get('list').locator('button');
+    assert.equal(await results.count(),2);
+    await results.last().click();
+    assert.equal(await val('body'),'A small notebook');
+
+    // Keep the next match visible even when the newest note is filtered out.
+    page.once('dialog',d=>d.accept());
+    await click('delete');
+    assert.equal(await val('query'),'small');
+    assert.equal(await val('title'),'Small plans');
+    assert.equal(await results.getAttribute('aria-pressed'),'true');
+
+    // Removing the last match should reveal the remaining notes.
+    page.once('dialog',d=>d.accept());
+    await click('delete');
+    assert.equal(await val('query'),'');
+    assert.equal(await val('title'),'Music');
+    assert.equal(await results.getAttribute('aria-pressed'),'true');
     const shared = await browser.newContext({viewport:{width:900,height:800},reducedMotion:'reduce'});
     try {
       const a = await shared.newPage();
